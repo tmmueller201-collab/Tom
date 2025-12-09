@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tom's BinärRechner</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #9ecbff, #dff6ff);
+            color: #033b5c;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .menu-btn {
+            font-size: 28px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 10px;
+            transition: 0.2s;
+            z-index: 11;
+        }
+        .menu-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .menu {
+            display: none;
+            position: absolute;
+            right: 20px;
+            top: 70px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            z-index: 12;
+        }
+
+        .menu a {
+            display: block;
+            padding: 18px 25px;
+            text-decoration: none;
+            color: #033b5c;
+            font-weight: 600;
+            border-bottom: 1px solid #eee;
+            transition: 0.2s;
+        }
+        .menu a:last-child {
+            border-bottom: none;
+        }
+        .menu a:hover {
+            background: #d0f0ff;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 80px auto 60px auto;
+            background: rgba(255,255,255,0.55);
+            padding: 35px;
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            display: none;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .container.show {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 26px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            margin-top: 18px;
+            border-radius: 15px;
+            border: none;
+            outline: none;
+        }
+
+        input {
+            background: rgba(255,255,255,0.85);
+            transition: 0.2s;
+        }
+        input:focus {
+            box-shadow: 0 0 10px rgba(0,102,163,0.5);
+        }
+
+        button {
+            background: #0566a3;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #034b77;
+            transform: scale(1.03);
+        }
+
+        #outputDec, #outputBin {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        #welcome {
+            display: block;
+            text-align: center;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease;
+        }
+
+        #erklaerung p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .highlight {
+            background: rgba(0, 102, 163, 0.1);
+            padding: 15px;
+            border-left: 5px solid #0566a3;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="title">Tom's BinärRechner</div>
+    <div class="menu-btn" onclick="toggleMenu()">⋮</div>
+    <div class="menu" id="menu">
+        <a onclick="showSection('dec2bin')">Dezimal → Binär</a>
+        <a onclick="showSection('bin2dec')">Binär → Dezimal</a>
+        <a onclick="showSection('erklaerung')">Erklärung</a>
+    </div>
+</header>
+
+<div class="container" id="welcome" style="display: block;">
+    <h2>Willkommen auf Tom's BinärRechner! 😊</h2>
+    <p>
+        Hier kannst du spielerisch Zahlen zwischen Dezimal und Binär umwandeln.<br>
+        Klicke oben rechts im Menü, um zu starten:<br><br>
+        ➤ Dezimal → Binär<br>
+        ➤ Binär → Dezimal<br>
+        ➤ Erklärung zum Binärsystem<br><br>
+        Viel Spaß beim Rechnen! 🚀💡
+    </p>
+</div>
+
+<div class="container" id="dec2bin">
+    <h2>Dezimal → Binär</h2>
+    <input id="decInput" type="number" placeholder="Zahl eingeben" />
+    <button onclick="convertDecToBin()">Umrechnen</button>
+    <div id="outputDec"></div>
+</div>
+
+<div class="container" id="bin2dec">
+    <h2>Binär → Dezimal</h2>
+    <input id="binInput" type="text" placeholder="Binärzahl eingeben (z.B. 1011)" />
+    <button onclick="convertBinToDec()">Umrechnen</button>
+    <div id="outputBin"></div>
+</div>
+
+<div class="container" id="erklaerung">
+    <h2>Erklärung des Binärsystems</h2>
+    <div class="highlight">
+        <strong>Was ist das Binärsystem?</strong><br>
+        Das Binärsystem verwendet nur die Ziffern 0 und 1. Computer nutzen es, weil sie nur zwei Zustände kennen: Strom an (1) und Strom aus (0).
+    </div>
+    <div class="highlight">
+        <strong>Beispiele für Umrechnung:</strong><br>
+        101 → Dezimal 5 (1×2² + 0×2¹ + 1×2⁰)<br>
+        1101 → Dezimal 13 (1×2³ + 1×2² + 0×2¹ + 1×2⁰)
+    </div>
+    <div class="highlight">
+        <strong>Anwendungen:</strong><br>
+        - Speicherung von Daten auf Computern und Handys<br>
+        - Internetkommunikation<br>
+        - Programmierung und digitale Logik<br>
+        - Schaltungen und Hardware in elektronischen Geräten
+    </div>
+    <div class="highlight">
+        Das Verständnis des Binärsystems hilft, zu verstehen, wie Computer arbeiten und wie digitale Informationen verarbeitet werden.
+    </div>
+</div>
+
+<script>
+    window.onload = () => {
+        showSection('welcome');
+    };
+
+    function toggleMenu() {
+        const menu = document.getElementById("menu");
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    function showSection(sectionId) {
+        document.getElementById("menu").style.display = "none";
+        const containers = document.querySelectorAll('.container');
+        containers.forEach(c => c.style.display = 'none');
+        if (sectionId) {
+            const container = document.getElementById(sectionId);
+            container.style.display = 'block';
+            container.classList.add('show');
+        }
+    }
+
+    function convertDecToBin() {
+        let dec = document.getElementById("decInput").value;
+        if (dec === "") {
+            document.getElementById("outputDec").innerText = "Bitte eine Zahl eingeben!";
+            return;
+        }
+        let bin = Number(dec).toString(2);
+        document.getElementById("outputDec").innerText = "Binär: " + bin;
+    }
+
+    function convertBinToDec() {
+        let bin = document.getElementById("binInput").value;
+        if (!/^[01]+$/.test(bin)) {
+            document.getElementById("outputBin").innerText = "Bitte eine gültige Binärzahl eingeben!";
+            return;
+        }
+        let dec = parseInt(bin, 2);
+        document.getElementById("outputBin").innerText = "Dezimal: " + dec;
+    }
+</script>
+
+</body>
+</html>
